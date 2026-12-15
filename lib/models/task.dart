@@ -11,6 +11,15 @@ class Task {
   DateTime date;
   bool done;
 
+  // Non-invasive helper getters and methods that do not affect existing behavior.
+  String get formattedTime {
+    final hour24 = time.hour.toString().padLeft(2, '0');
+    final minute24 = time.minute.toString().padLeft(2, '0');
+    return '$hour24:$minute24';
+  }
+
+  bool get hasNote => note.trim().isNotEmpty;
+
   Task({
     String? id,
     required this.title,
@@ -47,4 +56,8 @@ class Task {
         date: DateTime.parse(j['date'] as String),
         done: (j['done'] ?? false) as bool,
       );
+
+  @override
+  String toString() =>
+      'Task(id: $id, title: $title, date: ${DateUtil.key(date)}, done: $done)';
 }
