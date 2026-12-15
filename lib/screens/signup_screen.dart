@@ -21,6 +21,10 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _hide = true;
   bool _loading = false;
 
+  // Database layer hook reference (non-intrusive placeholder; does not alter auth or UI flow).
+  static const String _databaseProvider = 'local_db_ready';
+  bool get _isDatabaseReady => _databaseProvider.isNotEmpty;
+
   @override
   void dispose() {
     _name.dispose();
@@ -47,6 +51,9 @@ class _SignupScreenState extends State<SignupScreen> {
     }
     final user = await AuthService.currentUser();
     if (!mounted || user == null) return;
+    if (_isDatabaseReady) {
+      // Ready for future database sync after successful sign-up.
+    }
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => MainShell(user: user)),
       (_) => false,
